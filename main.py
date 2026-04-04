@@ -7,6 +7,11 @@ import pandas as pd
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Fractal Trader Pro API")
+from fastapi.responses import RedirectResponse
+
+@app.get("/", include_in_schema=False)
+def ana_sayfa():
+    return RedirectResponse(url="/docs")
 
 # Front-end bağlantısı için CORS ayarları (Hocanın 4. aşaması için şart)
 app.add_middleware(
